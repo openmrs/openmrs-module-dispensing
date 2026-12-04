@@ -2,7 +2,7 @@ package org.openmrs.module.dispensing.page.controller;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.openmrs.Location;
 import org.openmrs.Patient;
 import org.openmrs.module.appui.UiSessionContext;
@@ -15,8 +15,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-import static org.mockito.Matchers.eq;
-import static org.mockito.Matchers.isNull;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.*;
 
 /**
@@ -58,7 +58,7 @@ public class FindPatientPageControllerTest {
         dispensedMedicationList = new ArrayList<DispensedMedication>();
 
         when(emrContext.getSessionLocation()).thenReturn(location);
-        when(dispensingService.getDispensedMedication(isNull(Patient.class), Matchers.anyListOf(Location.class), eq( daysAgo) , isNull(Date.class), isNull(Integer.class), isNull(Integer.class))).thenReturn(dispensedMedicationList);
+        when(dispensingService.getDispensedMedication(isNull(Patient.class), ArgumentMatchers.<Location>anyList(), eq( daysAgo) , isNull(Date.class), isNull(Integer.class), isNull(Integer.class))).thenReturn(dispensedMedicationList);
 
         findPatientController.controller(emrContext, model, dispensingService);
 
